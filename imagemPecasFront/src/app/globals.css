@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --navy-900: #050a2e;
+  --navy-700: #142b70;
+  --blue-600: #0a3793;
+  --blue-500: #0f45b8;
+  --ink: #0b0b1f;
+  --muted: #5f6175;
+  --link: #0b57e3;
+  --danger: #b3261e;
+  --success: #12703a;
+}
+
+@theme inline {
+  --color-navy-900: var(--navy-900);
+  --color-navy-700: var(--navy-700);
+  --color-blue-600: var(--blue-600);
+  --color-blue-500: var(--blue-500);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+}
+
+html {
+  background-color: var(--navy-900);
+}
+
+body {
+  color: var(--ink);
+  background: var(--navy-900) url("/bg-waves.svg") center / cover no-repeat fixed;
+}
+
+@layer components {
+  /* Campos e botões do protótipo: cantos retos, borda escura */
+  .field {
+    width: 100%;
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 1rem 1.25rem;
+    font-size: 1.125rem;
+    outline: none;
+  }
+
+  .field::placeholder {
+    color: var(--muted);
+  }
+
+  .field:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--blue-600);
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 0.9rem;
+    padding: 1.15rem 2rem;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 150ms ease;
+  }
+
+  .btn:hover {
+    background: var(--blue-500);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .btn-outline:hover {
+    background: #eceefa;
+  }
+
+  .link {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
